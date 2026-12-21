@@ -18,6 +18,12 @@ const { sep } = require('path');
 
 const { getUserCachePath, sha256Path } = require('./lib/shared');
 
+// pip 23.3+ names its HTTP cache folder http-v2 instead of http.
+const pipHttpCacheExists = (downloadCachePath) =>
+  ['http', 'http-v2'].some((dir) =>
+    pathExistsSync(`${downloadCachePath}${sep}${dir}`)
+  );
+
 const initialWorkingDir = process.cwd();
 
 const mkCommand =
@@ -1468,7 +1474,7 @@ test(
     sls(['package'], { env: {} });
     const cachepath = getUserCachePath();
     t.true(
-      pathExistsSync(`${cachepath}${sep}downloadCacheslspyc${sep}http`),
+      pipHttpCacheExists(`${cachepath}${sep}downloadCacheslspyc`),
       'cache directory exists'
     );
     t.end();
@@ -1484,7 +1490,7 @@ test(
     npm(['i', path]);
     sls(['package'], { env: { cacheLocation: '.requirements-cache' } });
     t.true(
-      pathExistsSync(`.requirements-cache${sep}downloadCacheslspyc${sep}http`),
+      pipHttpCacheExists(`.requirements-cache${sep}downloadCacheslspyc`),
       'cache directory exists'
     );
     t.end();
@@ -1501,7 +1507,7 @@ test(
     sls(['package'], { env: { dockerizePip: 'true' } });
     const cachepath = getUserCachePath();
     t.true(
-      pathExistsSync(`${cachepath}${sep}downloadCacheslspyc${sep}http`),
+      pipHttpCacheExists(`${cachepath}${sep}downloadCacheslspyc`),
       'cache directory exists'
     );
     t.end();
@@ -1520,7 +1526,7 @@ test(
       env: { dockerizePip: 'true', cacheLocation: '.requirements-cache' },
     });
     t.true(
-      pathExistsSync(`.requirements-cache${sep}downloadCacheslspyc${sep}http`),
+      pipHttpCacheExists(`.requirements-cache${sep}downloadCacheslspyc`),
       'cache directory exists'
     );
     t.end();
@@ -1540,7 +1546,7 @@ test(
     const cacheFolderHash = sha256Path('.serverless/requirements.txt');
     const arch = 'x86_64';
     t.true(
-      pathExistsSync(`${cachepath}${sep}downloadCacheslspyc${sep}http`),
+      pipHttpCacheExists(`${cachepath}${sep}downloadCacheslspyc`),
       'http exists in download-cache'
     );
     t.true(
@@ -1565,7 +1571,7 @@ test(
     const cacheFolderHash = sha256Path('.serverless/requirements.txt');
     const arch = 'x86_64';
     t.true(
-      pathExistsSync(`${cachepath}${sep}downloadCacheslspyc${sep}http`),
+      pipHttpCacheExists(`${cachepath}${sep}downloadCacheslspyc`),
       'http exists in download-cache'
     );
     t.true(
@@ -1692,7 +1698,7 @@ test(
     sls(['package'], { env: { dockerizePip: 'true', slim: 'true' } });
     const cachepath = getUserCachePath();
     t.true(
-      pathExistsSync(`${cachepath}${sep}downloadCacheslspyc${sep}http`),
+      pipHttpCacheExists(`${cachepath}${sep}downloadCacheslspyc`),
       'http exists in download-cache'
     );
 
