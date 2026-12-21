@@ -1,5 +1,5 @@
 const crossSpawn = require('cross-spawn');
-const glob = require('glob-all');
+const { globSync } = require('glob');
 const JSZip = require('jszip');
 const sha256File = require('sha256-file');
 const tape = require('tape-promise/tape');
@@ -80,7 +80,7 @@ const teardown = () => {
       'serverless.yml.bak',
       'module1/foobar',
       getUserCachePath(),
-      ...glob.sync('serverless-python-requirements-*.tgz'),
+      ...globSync('serverless-python-requirements-*.tgz'),
     ].map((path) => removeSync(path));
     if (!cwd.endsWith('base with a space')) {
       try {
