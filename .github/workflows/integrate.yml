@@ -12,6 +12,8 @@ env:
 jobs:
   tagIfNewVersion:
     name: Tag if new version
+    # Needs the upstream USER_GITHUB_TOKEN secret, which forks don't have
+    if: github.repository == 'serverless/serverless-python-requirements'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
